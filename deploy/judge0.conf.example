@@ -1,0 +1,39 @@
+# REFERENCE ONLY. This file does not deploy or enable Judge0.
+# Use ONLY on an independently isolated Linux runner VM, after reviewing current
+# Judge0 security advisories and fixing the image digest and Java 17 toolchain.
+# Do not mount business files, Docker sockets or database credentials into it.
+# Verify the effective values via /config_info, not merely this file's contents.
+
+# REQUIRED: set your own secret through the runner's protected deployment config.
+# An empty AUTHN_TOKEN can disable authentication. Never start with this blank.
+AUTHN_HEADER=X-Auth-Token
+AUTHN_TOKEN=
+
+ENABLE_NETWORK=false
+ALLOW_ENABLE_NETWORK=false
+ENABLE_CALLBACKS=false
+ENABLE_COMPILER_OPTIONS=false
+ENABLE_COMMAND_LINE_ARGUMENTS=false
+ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=false
+ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=false
+ALLOW_ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=false
+ALLOW_ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=false
+
+# Required for server-generated multi-file packages. Never expose this endpoint
+# to browsers, accept user ZIP files, or allow user-provided compile/run scripts.
+ENABLE_ADDITIONAL_FILES=true
+
+# Compilation uses global maxima. These must pass real Java 17 validation.
+MAX_CPU_TIME_LIMIT=15
+MAX_WALL_TIME_LIMIT=15
+MAX_MEMORY_LIMIT=524288
+MAX_MAX_PROCESSES_AND_OR_THREADS=64
+MAX_MAX_FILE_SIZE=64
+
+# MAX_MAX_FILE_SIZE is KiB and also limits EACH compiled class/resource file;
+# 64 KiB is a conservative constraint on this introductory curriculum.
+# Runtime requests are stricter: CPU=2s, wall=5s, memory=512MiB, threads=64,
+# per-output-file=32KiB, cpu_extra_time=0, no network, one execution.
+# Total disk/file-count limits and cleanup of lost tasks require independent
+# VM/sandbox controls and destructive-case tests in the isolated test runner.
+# This sample does not prove any of those conditions or grant privilege changes.

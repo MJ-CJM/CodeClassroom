@@ -1,0 +1,43 @@
+# Same-host cloud deployment approved for trusted classrooms.
+# Use after compose.yaml, compose.sandbox.yaml, and compose.production.yaml.
+# Host Caddy terminates HTTPS and forwards to the loopback frontend port.
+x-cloud-logging: &cloud-logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: '3'
+
+services:
+  postgres:
+    mem_limit: 512m
+    pids_limit: 128
+    logging: *cloud-logging
+  migrate:
+    mem_limit: 256m
+    pids_limit: 64
+    logging: *cloud-logging
+  api:
+    mem_limit: 512m
+    pids_limit: 128
+    environment:
+      WORKER_CONCURRENCY: '${WORKER_CONCURRENCY:-8}'
+    logging: *cloud-logging
+  worker:
+    mem_limit: 512m
+    pids_limit: 128
+    environment:
+      WORKER_CONCURRENCY: '${WORKER_CONCURRENCY:-8}'
+    logging: *cloud-logging
+  frontend:
+    mem_limit: 128m
+    pids_limit: 64
+    logging: *cloud-logging
+  executor:
+    # The earlier overlay may retain GID 0; the socket's actual group is also
+    # required on Linux, where docker.sock is commonly owned by root:docker.
+    group_add: ['${DOCKER_SOCKET_GID:?Set the Linux Docker socket group ID}']
+    mem_limit: 256m
+    pids_limit: 64
+    environment:
+      SANDBOX_CONCURRENCY: '${SANDBOX_CONCURRENCY:-8}'
+    logging: *cloud-logging

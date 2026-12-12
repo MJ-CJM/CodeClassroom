@@ -1,0 +1,4 @@
+# Development/test only. Never add this override in production.
+services:
+  postgres:
+    ports: ['127.0.0.1:${TEST_DB_PORT:-5433}:5432']

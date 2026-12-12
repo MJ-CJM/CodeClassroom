@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>练码课堂 · 作业管理演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152944;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--blue:#2459c5;--muted:#5e708a;--line:#e1e7ef}button,input,textarea,select{font:inherit}button{border:1px solid #dbe3ef;background:white;color:#344967;cursor:pointer;border-radius:8px;padding:7px 14px;font-weight:500;transition:background .14s,color .14s;white-space:nowrap}button:hover{background:#f1f6ff;color:var(--blue)}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #acc8fc;outline-offset:2px}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#1749aa;color:white}.danger{color:#b7413b}.danger:hover{background:#fff1ef;color:#aa2c25}.confirm{background:#b73631;color:white;border-color:#b73631}.plain{background:none;border:0;padding:7px 10px}.row,.bar,.brand,.actions,.tabs,.seg{display:flex;align-items:center;gap:10px}.bar{justify-content:space-between;flex-wrap:wrap}.brand{font-weight:700;font-size:17px;letter-spacing:.3px}.brand i{display:grid;place-items:center;background:#2559c7;border-radius:10px;width:34px;height:34px;font:700 17px ui-monospace,monospace;color:white}.brand span{font-size:12px;font-weight:500;color:#586b88;border-left:1px solid #dce4ef;padding-left:13px;margin-left:4px}.top{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1096px;margin:auto;padding:0 32px}.top .wrap{min-height:72px}.seg{padding:4px;border-radius:10px;background:#eff3f9;gap:3px}.seg button{border:none;background:none;padding:5px 18px;color:#576b85}.seg button.on{background:white;color:var(--blue);box-shadow:0 1px 5px #16325a14;font-weight:600}.head{padding:36px 0 24px}.eyebrow{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.5px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.7px;line-height:1.5;margin:3px 0 6px}h2{font-size:20px;line-height:1.5}h3{font-size:17px;line-height:1.5}.sub,small{color:var(--muted)}.notice{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;background:#eaf2ff;border-radius:11px;color:#304d7c;font-size:13px;margin-bottom:21px}.notice strong{color:#1d4796}.info{display:inline-grid;place-items:center;flex-shrink:0;border:1.5px solid #4272c9;border-radius:50%;width:17px;height:17px;font:bold 12px serif;color:#295bba;margin-top:2px}.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 9px #15306004;overflow:hidden}.tabs{gap:24px;overflow:auto;padding:0 24px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:0;color:#5c6e86;position:relative;padding:17px 2px;background:none}.tabs button.on{color:var(--blue);font-weight:650;box-shadow:inset 0 -3px currentColor}.tabs span,.chip{font-size:12px;padding:3px 8px;border-radius:6px;color:#61718a;background:#eff3f7;font-weight:500}.tabs span{margin-left:6px;padding:2px 7px}.tabs .on span,.blue{background:#eaf2ff;color:#2557ad}.green{color:#15775f;background:#e3f6ee}.amber{color:#8c5f0c;background:#fff5dc}.item{padding:26px 24px;display:grid;grid-template-columns:42px 1fr;align-items:start;gap:16px}.item+.item{border-top:1px solid var(--line)}.file{margin-top:1px;width:42px;height:46px;background:#eef4ff;border:1px solid #dbe7fc;display:grid;place-items:center;color:var(--blue);border-radius:10px;font:600 16px ui-monospace,monospace}.details{min-width:0}.details .row,.actions{flex-wrap:wrap}.details h3{overflow-wrap:anywhere}.meta{font-size:13px;color:var(--muted);margin:7px 0 15px}.actions{gap:8px}.actions button{font-size:13px}.foot{margin:20px 0 36px;color:#687b96;font-size:12px}.empty{text-align:center;color:#677b97;padding:55px 22px}.empty strong{color:#334867;display:block;font-size:16px;margin-bottom:5px}dialog{border:0;border-radius:16px;width:min(620px,94vw);max-height:90vh;padding:0;box-shadow:0 22px 90px #15294435;color:inherit}dialog::backdrop{background:#11274661;backdrop-filter:blur(2px)}.modal-head,.modal-body,.modal-end{padding:19px 24px}.modal-head{border-bottom:1px solid var(--line)}.modal-end{justify-content:flex-end;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}.modal-body{padding:22px 24px;overflow-wrap:anywhere}.modal-body p+p{margin-top:10px}.intro{font-weight:600;margin-bottom:12px}.modal-body .notice{margin:16px 0 0}.field{display:block;font-weight:550;margin-top:13px}.field input,.field textarea,.field select{margin-top:6px;display:block;width:100%;padding:9px 12px;border:1px solid #ccd7e8;border-radius:8px;color:inherit;background:white;font-weight:400}.field textarea{resize:vertical}.source,pre{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}pre{background:#f3f6fb;border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto;margin:7px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}.code-title{margin-top:16px;color:#304769;font-size:13px;font-weight:600}.toast{padding:11px 19px;border-radius:10px;background:#162f52;color:white;position:fixed;bottom:25px;left:50%;transform:translateX(-50%);box-shadow:0 4px 20px #1d40642b;width:max-content;max-width:90vw;z-index:2}.toast[hidden]{display:none}.identity{font-size:13px}.identity select{border:1px solid #d2dce9;background:white;color:#213958;padding:7px 10px;border-radius:7px}#viewer:empty{display:none}.tagline{margin-bottom:12px;color:#244f97;font-size:13px}.modal-head button{font-size:20px;padding:0 6px;color:#6a7890}.modal-head h2{flex:1}.modal-body strong{font-weight:600}small{font-size:12px}
+@media(max-width:680px){.wrap{padding:0 16px}.top .wrap{padding-top:13px;padding-bottom:13px}.top .seg{width:100%}.top .seg button{flex:1}.head{padding:24px 0 17px}h1{font-size:25px}.tabs{padding:0 15px;gap:17px}.tabs button{font-size:13px}.tabs span{margin-left:3px}.item{padding:20px 17px;grid-template-columns:1fr}.file{display:none}.actions button{padding:7px 10px}.modal-body,.modal-head,.modal-end{padding:16px}.notice{padding:12px 14px}.foot{gap:7px}.details .row{gap:6px}.identity{margin-top:5px}}
+dialog[open]{display:flex;flex-direction:column}dialog form{min-height:0;display:flex;flex-direction:column}.modal-body{overflow:auto;overscroll-behavior:contain}.modal-head,.modal-end{flex:none}.modal-end{background:#fff}.modal-head,.modal-end{padding-block:14px}.modal-body{padding-block:16px}
+@media(min-width:681px) and (max-height:760px){.head{padding:22px 0 17px}.item{padding-block:21px}.foot{margin-top:12px}.notice{margin-bottom:15px}pre{font-size:12px;line-height:1.5;padding:11px}.code-title{margin-top:11px}}
+</style></head>
+<body><header class="top"><div class="wrap bar"><div class="brand"><i>&lt;/&gt;</i>练码课堂<span>交互示例</span></div><nav class="seg" id="role" aria-label="切换视角"></nav></div></header>
+<main class="wrap"><section class="head bar"><div><div class="eyebrow">Java 程序设计 · 示例班级</div><h1 id="heading"></h1><p class="sub" id="subtitle"></p></div><div id="viewer"></div></section>
+<div id="hint"></div><section class="panel"><nav class="tabs" id="tabs" aria-label="作业分类"></nav><div id="items"></div></section>
+<footer class="bar foot"><span>内容均为示例数据，仅在当前页面演示。刷新可重置，不会修改实际作业。</span><button class="plain" data-act="reset">重置演示</button></footer></main>
+<dialog id="dialog" aria-labelledby="dialog-title"><form id="form"><div class="modal-head bar"><h2 id="dialog-title"></h2><button type="button" class="plain" aria-label="关闭" data-act="close">×</button></div><div id="body" class="modal-body"></div><div id="end" class="modal-end row"></div></form></dialog>
+<div id="toast" hidden class="toast" role="status"></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(action,label,cls='',id='')=>'<button type="button" data-act="'+action+'" data-id="'+id+'" class="'+cls+'">'+esc(label)+'</button>';
+const note=html=>'<div class="notice"><span class="info">i</span><div>'+html+'</div></div>';
+const source=body=>'public class Main {\n    public static void main(String[] args) {\n        '+body+'\n    }\n}';
+const sourcePreview=(title,code)=>'<div class="code-title">'+esc(title)+'</div><pre>'+esc(code)+'</pre>';
+let role='teacher', student=0, tab='active', serial=5, data, onConfirm, toastTimer;
+function init(){
+  role='teacher';student=0;tab='active';serial=5;
+  const task=(id,title,status,code)=>({id,title,status,code:source(code),v:1,java:'17',test:'示例输入与预期输出',copies:{},note:''});
+  data=[task(1,'练习 01 · 字符串反转','active','String text = "hello";  // TODO 反转字符串'),task(2,'练习 02 · 数组求和','active','int[] values = {1, 2};  // TODO 输出元素之和'),task(3,'练习 03 · 查找最大值','draft','int[] values = {8, 4, 3};'),task(4,'课堂热身 · 第一个程序','archive','System.out.println("Hello");')];
+  data[1].copies={0:{v:1,status:'已修改',code:source('int sum = 1 + 2;\n        System.out.println(sum);')},2:{v:1,status:'已提交',code:source('System.out.println(1 + 2);')}};
+  data[3].copies={0:{v:1,status:'已提交',code:source('System.out.println("Hello");')}};
+  render();
+}
+function toast(msg){clearTimeout(toastTimer);by('toast').textContent=msg;by('toast').hidden=false;toastTimer=setTimeout(()=>by('toast').hidden=true,4100)}
+function count(t){return Object.keys(t.copies).length}
+function activity(t){const c=Object.values(t.copies);return c.length?c.length+' 人领取 · '+c.filter(x=>x.status==='已修改').length+' 人已修改 · '+c.filter(x=>x.status==='已提交').length+' 人已提交':'尚无学生领取'}
+function rows(key){return data.filter(t=>{
+  if(role==='teacher')return t.status===key;
+  const own=t.copies[student];
+  if(key==='active')return t.status==='active'&&own?.status!=='已提交';
+  return !!own&&(t.status==='archive'||t.status==='trash'||(t.status==='active'&&own.status==='已提交'));
+})}
+function card(t){
+  const own=t.copies[student], teacher=role==='teacher', current=t.status==='active', changed=own&&own.v<t.v;
+  let actions='',tag='',detail='',extra='';
+  const b=(a,label,cls='')=>button(a,label,cls,t.id);
+  if(teacher){
+    tag=current?(count(t)?'已有作答':'未领取'):{archive:'已归档',draft:'未发布',trash:'已删除'}[t.status];
+    detail=t.status==='draft'?'仅教师可见':activity(t);
+    if(current){
+      actions+=count(t)?b('correct','更正模板','primary'):b('withdraw','撤回为草稿','primary');
+      actions+=b('copy','复制为草稿')+b('archive','归档');
+    }else if(t.status==='draft'){actions+=b('edit','编辑草稿','primary')+b('publish','发布')}
+    else if(t.status==='archive'){actions+=b('resume','恢复作答','primary')+b('copy','复制为草稿')}
+    else{actions+=b('restore','恢复','primary');detail+=' · '+(t.from==='draft'?'恢复后回到草稿':'恢复后先归档');}
+    if(t.status!=='trash')actions+=b('delete','删除','danger plain');
+    if(current&&t.note)extra='最新更正 · '+esc(t.note);
+  }else{
+    tag=own?(current?own.status:'只读历史'):'待领取';
+    detail=own?'我的副本 v'+own.v+' · '+own.status:'领取后生成独立副本';
+    if(own)actions+=b('view',current?'查看我的副本':'查看历史代码','primary');
+    else actions+=b('claim','领取作业','primary');
+    if(changed&&current){actions+=b('preview','预览更正文件');extra='模板已更新至 v'+t.v+' · '+esc(t.note)}
+    if(!current)extra=(t.status==='trash'?'老师已撤下这份作业。':'作业已归档。')+'原代码和提交记录保留。';
+  }
+  return '<article class="item"><div class="file">{ }</div><div class="details"><div class="row"><h3>'+esc(t.title)+'</h3><span class="chip '+(current?(count(t)?'green':'blue'):'')+'">'+tag+'</span></div><p class="meta">'+esc(detail)+'　·　Java '+t.java+((teacher||current)?'　·　模板 v'+t.v:'')+'</p>'+(extra?'<div class="tagline">'+extra+'</div>':'')+'<div class="actions">'+actions+'</div></div></article>'
+}
+function render(){
+  const teacher=role==='teacher';
+  by('role').innerHTML=button('teacher','教师视角',teacher?'on':'')+button('student','学生视角',teacher?'':'on');
+  by('heading').textContent=teacher?'作业管理':'我的作业';
+  by('subtitle').textContent=teacher?'发布、修订和整理本班作业。':'查看自己的作答、模板更正和历史记录。';
+  by('viewer').innerHTML=teacher?'':'<label class="identity">切换示例学生　<select id="student"><option value="0">学生 A · 已修改</option><option value="1">学生 B · 体验领取</option><option value="2">学生 C · 已提交</option></select></label>';
+  if(!teacher)by('student').value=String(student);
+  const opts=teacher?{active:'当前',draft:'草稿',archive:'已归档',trash:'回收站'}:{active:'待办',history:'历史'};
+  by('tabs').innerHTML=Object.entries(opts).map(([key,label])=>'<button data-act="tab" data-id="'+key+'" class="'+(key===tab?'on':'')+'">'+label+'<span>'+rows(key).length+'</span></button>').join('');
+  const tips=teacher?{active:'<strong>试一试</strong>　误发的作业可以删除，再从回收站恢复。已有学生领取时，选择“更正模板”，切换到学生视角看变化。',draft:'草稿仅教师可见。可以先修改模板、测试和 Java 版本，确认后再发布。',archive:'归档后不再接受新作答。已有副本的学生仍能在历史中查看自己的代码。',trash:'恢复已发布作业后，先在“已归档”中确认，再点击“恢复作答”。已删除的草稿直接回到草稿列表。'}:{active:'初始示例中，学生 A 已修改数组求和，学生 B 尚未领取，学生 C 已提交。切换学生可比较更正后的不同结果。',history:'这里保留本人已提交的作业，以及停止作答前领取的副本。只读查看不会修改原代码。'};
+  by('hint').innerHTML=note(tips[tab]);
+  const list=rows(tab);
+  by('items').innerHTML=list.length?list.map(card).join(''):'<div class="empty"><strong>'+({trash:'回收站为空',archive:'暂无归档作业',draft:'暂无草稿',history:'暂无历史记录',active:teacher?'暂无已发布的作业':'暂无待办作业'})[tab]+'</strong>'+(tab==='trash'?'删除的作业会出现在这里。':'切换其他分类查看作业。')+'</div>'
+}
+function show(title,html,ok='',callback=null,danger=false){
+  by('dialog-title').textContent=title;by('body').innerHTML=html;onConfirm=callback;
+  by('end').innerHTML=button('close',ok?'取消':'关闭')+(ok?'<button type="submit" class="'+(danger?'confirm':'primary')+'">'+ok+'</button>':'');
+  by('dialog').showModal();
+}
+function perform(action,t){
+ const title='<p class="intro">'+esc(t.title)+'</p>', impact='<p>'+activity(t)+'</p>';
+ const move=(status,msg)=>{t.status=status;tab=status;toast(msg)};
+ const codeField=code=>'<label class="field">src/Main.java<textarea required name="code" rows="7" class="source" spellcheck="false">'+esc(code)+'</textarea></label>';
+ switch(action){
+ case 'delete':return show('将作业移至回收站？',title+(t.status==='draft'?'<p>这份草稿尚未发布。恢复后仍为草稿。</p>':impact+note('学生将无法再领取或提交。已领取者仍能在历史中只读查看自己的代码，已有提交保留。恢复后先归档。')),'确认删除',()=>{t.from=t.status;t.status='trash';toast('已移至回收站，可随时恢复')},true);
+ case 'restore':{const draft=t.from==='draft';return show('恢复这份作业？',title+'<p>'+(draft?'草稿恢复后仍仅教师可见。':'恢复到已归档，暂不向学生重新开放。确认后可以继续恢复作答。')+'</p>',draft?'恢复到草稿':'恢复到已归档',()=>move(draft?'draft':'archive',draft?'已恢复草稿':'已恢复到已归档，可按需恢复作答'))}
+ case 'archive':return show('归档这份作业？',title+impact+note('停止领取和提交。已领取的学生可以在历史中查看自己的副本。'),'确认归档',()=>move('archive','作业已归档'));
+ case 'resume':return show('重新开放作答？',title+'<p>恢复学生入口，已有学生可以沿用自己的副本继续作答。</p>','恢复作答',()=>move('active','学生可以继续作答'));
+ case 'withdraw':if(count(t))return;return show('撤回为草稿？',title+impact+note('撤回后学生端将不再显示。你可以修改模板、测试和 Java 版本后重新发布。'),'确认撤回',()=>move('draft','已撤回，可以编辑并重新发布'));
+ case 'correct':return show('更正模板 · v'+t.v+' → v'+(t.v+1),title+impact+note('新领取的学生使用新版。已领取的学生会看到更正说明和文件预览，原代码和提交保持不变。')+'<label class="field">更正说明<input name="note" required maxlength="100" value="补齐示例数组中的第三个元素 3"></label>'+codeField(t.code.replace('{1, 2}','{1, 2, 3}'))+'<small>测试用例与 Java 版本保持不变。需要修改时可复制为草稿。</small>','发布更正',f=>{t.v++;t.code=f.get('code');t.note=f.get('note');toast('已发布模板 v'+t.v+'，可切换到学生视角查看')});
+ case 'copy':case 'edit':{const copy=action==='copy';return show(copy?'复制为新草稿':'编辑作业草稿',(copy?'<p>复制题目、模板、测试和 Java 版本，原作业及全部学生记录保持不变。</p>':'')+'<label class="field">作业标题<input name="title" required maxlength="100" value="'+esc(t.title+(copy?'（副本）':''))+'"></label><label class="field">Java 版本（演示选项）<select name="java">'+['17','25'].map(v=>'<option '+(v===t.java?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="field">测试说明<input name="test" value="'+esc(t.test)+'"></label>'+codeField(t.code)+'<small>仅演示配置流程，不实际编译或运行测试。</small>',copy?'创建草稿':'保存草稿',f=>{const dest=copy?{id:serial++,copies:{},v:1,note:'',status:'draft'}:t;Object.assign(dest,Object.fromEntries(f));if(copy)data.unshift(dest);tab='draft';toast(copy?'新草稿已创建，原作业保持不变':'草稿已保存')})}
+ case 'publish':return show('发布这份作业？',title+'<p>发布后，示例班级的学生可以领取这份作业。当前工具链为 Java '+t.java+'。</p>','确认发布',()=>move('active','已发布到示例班级'));
+ case 'claim':return show('领取模板 v'+t.v+'？',title+sourcePreview('src/Main.java',t.code),'确认领取',()=>{t.copies[student]={v:t.v,status:'已领取',code:t.code};toast('已领取模板 v'+t.v+'，可以查看自己的副本')});
+ case 'view':{const own=t.copies[student];return show('我的作答 · '+own.status,title+'<p>领取时的模板 v'+own.v+'　·　Java '+t.java+'</p>'+sourcePreview('我的 src/Main.java',own.code)+(own.status==='已提交'?'<p>第 1 次正式提交 · 原提交记录已保留</p>':'<p>已保存的个人副本，未正式提交。</p>'))}
+ case 'preview':return show('模板更正 · 仅预览',title+'<p>'+esc(t.note)+'</p>'+sourcePreview('新版模板 v'+t.v+' · src/Main.java',t.code)+sourcePreview('我的副本 · 来自模板 v'+t.copies[student].v,t.copies[student].code)+note('预览不会覆盖你的作答或修改提交记录。'));
+ }
+}
+by('form').addEventListener('submit',event=>{event.preventDefault();const f=new FormData(event.target);if(onConfirm)onConfirm(f);by('dialog').close();render()});
+document.addEventListener('change',event=>{if(event.target.id==='student'){student=Number(event.target.value);render()}});
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button[data-act]');if(!b)return;
+ const action=b.dataset.act,id=b.dataset.id;
+ if(action==='close'){by('dialog').close();return}
+ if(action==='reset'){init();toast('已重置示例数据');return}
+ if(action==='teacher'||action==='student'){role=action;tab='active';render();return}
+ if(action==='tab'){tab=id;render();return}
+ const t=data.find(t=>t.id===Number(id));if(t)perform(action,t)
+});
+init();
+</script></body></html>

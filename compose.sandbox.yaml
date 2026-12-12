@@ -1,0 +1,64 @@
+# Trusted gateway has Docker authority. No Docker socket or business volume is
+# ever mounted into a student sandbox. Deploy gateway on a separate engine for
+# publicly exposed/untrusted classes; this overlay is for a local classroom.
+services:
+  api:
+    environment: &sandbox-env
+      RUNNER_MODE: sandbox
+      RUNNER_VERIFIED: ${RUNNER_VERIFIED:-false}
+      RUNNER_IMAGE_DIGEST: ${SANDBOX_IMAGE:?Build and verify the sandbox image first}
+      SANDBOX_URL: http://executor:9000
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:?Set a random gateway token}
+    networks: [default, execution_control]
+    depends_on:
+      executor: {condition: service_healthy}
+  worker:
+    environment: *sandbox-env
+    networks: [default, execution_control]
+    depends_on:
+      executor: {condition: service_healthy}
+  executor:
+    image: ${EXECUTOR_IMAGE:-codeclassroom-executor:local}
+    build:
+      context: .
+      dockerfile: executor/Dockerfile
+      args:
+        APP_IMAGE: ${APP_IMAGE:-codeclassroom-api:local}
+    init: true
+    restart: unless-stopped
+    user: '10001:10001'
+    group_add: ['0']
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 64
+    tmpfs: ['/tmp:size=32m,mode=1777']
+    environment:
+      RUNNER_MODE: sandbox
+      RUNNER_IMAGE_DIGEST: ${SANDBOX_IMAGE:?Build and verify sandbox image}
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE}
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN}
+      SANDBOX_SCOPE: ${COMPOSE_PROJECT_NAME:-codeclassroom}
+      CPU_TIME_LIMIT: ${CPU_TIME_LIMIT:-2}
+      WALL_TIME_LIMIT: ${WALL_TIME_LIMIT:-5}
+      COMPILE_TIME_LIMIT: ${COMPILE_TIME_LIMIT:-15}
+      MEMORY_LIMIT: ${MEMORY_LIMIT:-524288}
+      MAX_PROCESSES_AND_OR_THREADS: ${MAX_PROCESSES_AND_OR_THREADS:-64}
+      OUTPUT_LIMIT_BYTES: ${OUTPUT_LIMIT_BYTES:-65536}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - executor_data:/data
+    networks: [execution_control]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+
+networks:
+  execution_control:
+    internal: true
+volumes:
+  executor_data:
